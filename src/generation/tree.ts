@@ -3,7 +3,11 @@
 // A shoot is a finite tree of elements whose slots hold a further element,
 // an open bud, or closed. A rule grows a shoot from a context. Four
 // operations build every rule: bud, closed, grow, andThen. They are the only
-// code that extends a path or derives a seed (laws I1 to I3).
+// code that extends a path or derives a seed, and laws I1 to I3 hold for
+// rules built from them (with `withRest`, and choices made by reading the
+// context). The type does not enforce that: `Rule` is any function from a
+// context to a shoot, and one that writes a path or a seed itself breaks
+// I1 and I2.
 //
 // Shoots are plain data with no stored functions, so structural equality
 // (with lives compared by meaning) is the equality of meanings.
@@ -69,7 +73,9 @@ export function bud<A>(c: Context<A>): Shoot<A> {
   return { kind: 'bud', ctx: c }
 }
 
-const CLOSED = { kind: 'closed' } as const
+// One object stands for every closed slot, so it is frozen: nothing can be
+// written to one tree through another.
+const CLOSED = Object.freeze({ kind: 'closed' } as const)
 
 /** One closed slot. A left zero of `andThen` (F3). */
 export function closed<A, B = never>(_c: Context<A>): Shoot<B> {
@@ -79,8 +85,11 @@ export function closed<A, B = never>(_c: Context<A>): Shoot<B> {
 /**
  * The element `e(c)` with one slot per rule given, slot `i` holding the
  * shoot `slots[i]` grows from `c` at slot `i`.
+ *
+ * With no slots the element leaves no bud open, so the rule fits wherever
+ * any bud type is wanted: `B` is then `never`, as it is for `closed`.
  */
-export function grow<A, B>(e: (c: Context<A>) => Element, ...slots: readonly Rule<A, B>[]): Rule<A, B> {
+export function grow<A, B = never>(e: (c: Context<A>) => Element, ...slots: readonly Rule<A, B>[]): Rule<A, B> {
   return (c) => ({ kind: 'element', element: e(c), children: slots.map((f, i) => f(atSlot(c, i))) })
 }
 
@@ -154,9 +163,16 @@ export function lifeOf(element: Element): { readonly whole: LifeMeaning; readonl
   }
 }
 
-function eqValues(a: Readonly<Record<string, number>>, b: Readonly<Record<string, number>>): boolean {
+// Values are compared as data, so NaN is the same value as NaN (and -0 as
+// 0). With ===, an element holding a NaN would not be equal to itself.
+function sameValue(a: number, b: number): boolean {
+  return a === b || (Number.isNaN(a) && Number.isNaN(b))
+}
+
+/** Equality of two elements' values: the same names, each with the same number. */
+export function eqValues(a: Readonly<Record<string, number>>, b: Readonly<Record<string, number>>): boolean {
   const keys = Object.keys(a)
-  return keys.length === Object.keys(b).length && keys.every((k) => Object.hasOwn(b, k) && a[k] === b[k])
+  return keys.length === Object.keys(b).length && keys.every((k) => Object.hasOwn(b, k) && sameValue(a[k], b[k]))
 }
 
 /** Two elements are equal when their kind, their values and the meaning of their lives are. */

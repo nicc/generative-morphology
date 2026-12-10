@@ -32,12 +32,14 @@ Generation decides what a structure is; render draws whatever structure it is ha
 | [src/generation/](src/generation/) | Pure, seeded rules → `StructureNode` tree; `rng.ts` (seeded PRNG, seed derivation) | nothing outside generation (its tests may import `src/testing`) |
 | [src/render/](src/render/) | All WebGL2 and twgl calls; GL state scoped per structure node | generation types |
 | [src/ui/](src/ui/) | The jig: Tweakpane panel, parameter ranges, locks, new-seed button | generation |
-| [src/testing/](src/testing/) | Test support: `laws.ts`, property-based checkers for algebraic laws | fast-check |
+| [src/testing/](src/testing/) | Test support: `laws.ts`, property-based checkers for algebraic laws; `arbitraries.ts`, fast-check generators for lives, elements, contexts, shoots and rules (rules as data, `RuleTerm`), and the equalities the law tests share | fast-check, generation |
 | [src/main.ts](src/main.ts) | Wiring: canvas, renderer, controls, regenerate | everything |
 
 Stack: TypeScript, Vite, raw WebGL2 with [twgl.js](https://twgljs.org/) for shader/buffer/uniform boilerplate only, [Tweakpane](https://cocopon.github.io/tweakpane/) for the jig, Vitest with [fast-check](https://fast-check.dev/) for law tests. No scene-graph engine (Three.js considered and ruled out: the work doesn't borrow meaning from recognisable materials or lighting, and the object model is shaped by generation, not by a general 3D scene). No app framework.
 
-The only generation rule today is a placeholder (`stub-branch` in [structure.ts](src/generation/structure.ts)) that proves the pipeline end to end. It is not a design principle and will be replaced.
+What is drawn today comes from a placeholder rule (`stub-branch` in [structure.ts](src/generation/structure.ts)) that proves the pipeline end to end. It is not a design principle and is replaced in slice 1b (generative-morphology-p3p).
+
+The growth core of [SPEC 001](specs/SPEC_001_growth_algebra.md) is in `src/generation` beside it: [tree.ts](src/generation/tree.ts) (contexts, shoots, rules and the four operations), [life.ts](src/generation/life.ts) (lives and their meaning) and [growth.ts](src/generation/growth.ts) (start times, the settle time, `sample`, the warps). Nothing draws from it yet; render and the jig still read the `StructureNode` tree.
 
 ## Specs and RFCs
 
@@ -46,7 +48,9 @@ The only generation rule today is a placeholder (`stub-branch` in [structure.ts]
 
 | Concern | Specs |
 |---|---|
-| _None yet. Add a row per concern as specs are approved._ | |
+| Growth algebra: the tree and its four operations, paths and seeds, lives and clashes, growth, the settle time, sampling, the warps; every law and non-law with its test | [SPEC 001](specs/SPEC_001_growth_algebra.md) |
+
+Add a row per concern as specs are approved.
 
 ## Where to look
 
@@ -56,11 +60,12 @@ The only generation rule today is a placeholder (`stub-branch` in [structure.ts]
 | Writing an RFC | [rfcs/README.md](rfcs/README.md) |
 | Writing or changing a spec | [specs/README.md](specs/README.md) |
 | How we design a generation type: meaning, then operations, then laws (Elliott's denotational design) | [RFC 001](rfcs/rfc_001_meaning_first.md) (Accepted, principle 7) |
-| What a plant and its growth are: shoots, buds, slots, lives, time, the laws | [RFC 002](rfcs/rfc_002_growth_algebra.md) (Discussion) |
+| What the growth core must do: operations, lives, growth, sampling, each law and its test | [SPEC 001](specs/SPEC_001_growth_algebra.md) (canonical) |
+| What a plant and its growth are: shoots, buds, slots, lives, time, the laws, and why | [RFC 002](rfcs/rfc_002_growth_algebra.md) (Accepted, SPEC 001 and principles 9, 10) |
 | What this plant is: stages, the leaf archetype, expansion and contraction | [RFC 003](rfcs/rfc_003_goethean_morphology.md) (Discussion) |
 | Where values come from: traits, weight tables, pins, mutations | [RFC 004](rfcs/rfc_004_traits_rarity_mutation.md) (Discussion) |
 | What the structural terms look like, on the plant and in the model | [GLOSSARY.md](GLOSSARY.md#diagrams), [docs/diagrams/](docs/diagrams/) |
-| The growth algebra drawn: operations, laws, the maths words in plain terms | [docs/growth-algebra.md](docs/growth-algebra.md) (a reading aid for RFC 002, not canonical) |
+| The growth algebra drawn: operations, laws, the maths words in plain terms | [docs/growth-algebra.md](docs/growth-algebra.md) (a reading aid for SPEC 001 and RFC 002, not canonical) |
 | Past spikes and findings | [docs/learnings/](docs/learnings/) |
 | What the PR reviewer checks | [.github/pr-review.md](.github/pr-review.md) |
 
@@ -81,7 +86,7 @@ Lint exemptions are `eslint-disable-next-line` comments that give the reason and
 
 Generation code is pure and seeded, so it gets unit tests. Rendering output is verified by looking at it (the `run` skill), not by automated tests. The core rule: a test protects a behaviour. It survives a retune of a default and fails when the behaviour breaks. So import defaults and ranges rather than retyping them, and assert properties (determinism for a seed, orderings, bounds, ratios) over exact values.
 
-An algebraic law (associativity, an identity, a distributive law, a meaning function respecting an operation) is tested with the checkers in [src/testing/laws.ts](src/testing/laws.ts) over generated inputs, never on a hand-picked example. Pass the equality of meanings as `eq`. An equation that deliberately doesn't hold gets a test too (`expect(() => law.…).toThrow()`), so it isn't restored by accident.
+An algebraic law (associativity, an identity, a distributive law, a meaning function respecting an operation) is tested with the checkers in [src/testing/laws.ts](src/testing/laws.ts) over generated inputs, never on a hand-picked example. The generators are in [src/testing/arbitraries.ts](src/testing/arbitraries.ts); rules are generated as data (`RuleTerm`), so a failing case shrinks and prints. Pass the equality of meanings as `eq`. An equation that deliberately doesn't hold gets a test too (`expect(() => law.…).toThrow(Counterexample)`), so it isn't restored by accident. A bare `toThrow()` also passes when the comparison itself throws, and then the equation was never evaluated.
 
 ## Code conventions
 

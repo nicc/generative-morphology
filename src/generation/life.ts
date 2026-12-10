@@ -4,6 +4,10 @@
 // Its meaning is a duration and a set of keyed, timed contributions
 // (`meaning`). Two lives are equal when their meanings are; the term is
 // only how one was written down. Times here are in growth units.
+//
+// Every number in a life is a real number: a duration is finite and not
+// negative, a value is finite. `pause` and `change` reject anything else,
+// and so does `meaning`, for a term written as a literal.
 
 /** What a contribution is to, and from which cause. Two sources may contribute to one property. */
 export interface Key {
@@ -31,7 +35,8 @@ export interface Contribution {
 /**
  * The meaning of a life. `contributions` is a set, held in one canonical
  * order with no duplicates, so two meanings are equal exactly when they
- * are structurally equal.
+ * are structurally equal. That holds of a meaning made by `meaning`, which
+ * checks every number; `eqLifeMeaning` and `clashes` assume it.
  */
 export interface LifeMeaning {
   readonly duration: number
@@ -44,6 +49,15 @@ function checkDuration(duration: number): void {
   }
 }
 
+// NaN compares as neither more nor less than anything, so one NaN would
+// make two different contributions pass for the same one. A change from or
+// to an infinite value has no value part-way.
+function checkValue(value: number): void {
+  if (!Number.isFinite(value)) {
+    throw new RangeError(`a value is a finite number, got ${value}`)
+  }
+}
+
 export function pause(duration: number): Life {
   checkDuration(duration)
   return { kind: 'pause', duration }
@@ -51,6 +65,8 @@ export function pause(duration: number): Life {
 
 export function change(key: Key, duration: number, from: number, to: number): Life {
   checkDuration(duration)
+  checkValue(from)
+  checkValue(to)
   return { kind: 'change', key, duration, from, to }
 }
 
@@ -81,16 +97,32 @@ function unite(a: readonly Contribution[], b: readonly Contribution[]): Contribu
   return sorted.filter((c, i) => i === 0 || compareContributions(sorted[i - 1], c) !== 0)
 }
 
-/** The meaning function for lives. */
+// -0 as 0, every other number as it is. -0 and 0 are one real number, and
+// the meaning holds 0 for both, so that equal meanings are structurally
+// equal whichever zero the term was written with.
+function oneZero(x: number): number {
+  return x + 0
+}
+
+/**
+ * The meaning function for lives. Throws a RangeError for a term holding a
+ * duration or a value that `pause` and `change` would have rejected.
+ */
 export function meaning(life: Life): LifeMeaning {
   switch (life.kind) {
     case 'pause':
-      return { duration: life.duration, contributions: [] }
-    case 'change':
+      checkDuration(life.duration)
+      return { duration: oneZero(life.duration), contributions: [] }
+    case 'change': {
+      checkDuration(life.duration)
+      checkValue(life.from)
+      checkValue(life.to)
+      const duration = oneZero(life.duration)
       return {
-        duration: life.duration,
-        contributions: [{ key: life.key, start: 0, duration: life.duration, from: life.from, to: life.to }],
+        duration,
+        contributions: [{ key: life.key, start: 0, duration, from: oneZero(life.from), to: oneZero(life.to) }],
       }
+    }
     case 'sequential': {
       const first = meaning(life.first)
       const second = meaning(life.second)

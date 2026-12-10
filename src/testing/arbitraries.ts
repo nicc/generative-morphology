@@ -448,7 +448,7 @@ export const arbPredicate: fc.Arbitrary<Predicate> = fc.oneof(
 
 /**
  * A rule over `Rest`, as data. The first four kinds are the four
- * operations of RFC 002. `withRest` is a context function composed in
+ * operations of RFC 002. `withRest` is a function on `rest` composed in
  * front of a rule. `choose` grows `yes` from a context the predicate holds
  * at and `no` from any other: it is how a rule reads its context to decide
  * what to grow, as `onward` does in the RFC.
@@ -658,14 +658,6 @@ const FULL: Language = {
  * open buds and `MAX_ELEMENTS` elements.
  */
 export const arbRuleTerm: fc.Arbitrary<RuleTerm> = ruleTermOfDepth(RULE_TERM_DEPTH, FULL).filter(withinSize)
-
-/**
- * A rule term that leaves no bud open at any context: `finishTerm` of any
- * rule term. Holds by F3 and F4 (`then(f, closed)` closes every bud of
- * `f`); arbitraries.test.ts checks it. Interpret it with
- * `interpretFinished` to get the type `growth` takes.
- */
-export const arbFinishedRuleTerm: fc.Arbitrary<RuleTerm> = arbRuleTerm.map(finishTerm)
 
 // A choice between a rule and the same rule in one slot of an extra
 // element, the other slots of that element closed. Both branches have the

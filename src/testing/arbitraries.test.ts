@@ -13,7 +13,6 @@ import {
   arbContext,
   arbElement,
   arbElementTerm,
-  arbFinishedRuleTerm,
   arbFinishedShoot,
   arbFixedCountRuleTerm,
   arbFixedTimingRuleTerm,
@@ -209,7 +208,7 @@ describe('rule terms', () => {
   })
 
   it('a finished rule has no open buds, and growth accepts what it grows', () => {
-    law.holds(arbFinishedRuleTerm, arbContext, (term, c) => budCount(interpret(term)(c)) === 0)
+    law.holds(arbRuleTerm, arbContext, (term, c) => budCount(interpret(finishTerm(term))(c)) === 0)
     law.holds(arbRuleTerm, arbContext, (term, c) => {
       const shoot = interpretFinished(term)(c)
       expect(budCount(shoot)).toBe(0)

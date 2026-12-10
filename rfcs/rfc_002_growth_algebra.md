@@ -100,7 +100,7 @@ phytomer = grow(internode, leaf, bud ∘ axillary, bud ∘ apical)
                            └ 0   └ slot 1        └ slot 2
 ```
 
-`axillary` and `apical` are functions on contexts (§Context): each marks which kind of bud this is, and moves the position. The phytomer leaves both buds open. What happens at them is decided by the rule that is continued there, which reads the bud's context:
+`axillary` and `apical` are functions on `rest` (§Context): each marks which kind of bud this is, and moves the position. The phytomer leaves both buds open. What happens at them is decided by the rule that is continued there, which reads the bud's context:
 
 ```
 onward(c) = bud(c)                       if c is apical and its index has reached the axis's length

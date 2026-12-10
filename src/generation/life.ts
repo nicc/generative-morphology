@@ -106,7 +106,8 @@ function oneZero(x: number): number {
 
 /**
  * The meaning function for lives. Throws a RangeError for a term holding a
- * duration or a value that `pause` and `change` would have rejected.
+ * duration or a value that `pause` and `change` would have rejected, and
+ * for a sequence whose durations sum to more than a number can hold.
  */
 export function meaning(life: Life): LifeMeaning {
   switch (life.kind) {
@@ -126,8 +127,13 @@ export function meaning(life: Life): LifeMeaning {
     case 'sequential': {
       const first = meaning(life.first)
       const second = meaning(life.second)
+      // Two finite durations can sum past the largest double. The sum is a
+      // duration too, so it is held to the same rule (E3: every duration
+      // is finite).
+      const duration = first.duration + second.duration
+      checkDuration(duration)
       const later = second.contributions.map((c) => ({ ...c, start: first.duration + c.start }))
-      return { duration: first.duration + second.duration, contributions: unite(first.contributions, later) }
+      return { duration, contributions: unite(first.contributions, later) }
     }
     case 'concurrent': {
       const left = meaning(life.left)

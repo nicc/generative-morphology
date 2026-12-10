@@ -15,6 +15,8 @@ Source: RFC 002
 
 Scope. This is the core in [src/generation/tree.ts](../src/generation/tree.ts), [src/generation/life.ts](../src/generation/life.ts) and [src/generation/growth.ts](../src/generation/growth.ts). It says nothing about which rules build a plant (RFC 003), where their values come from (RFC 004), or how a drawing is rendered. Nothing renders from this core yet; that is slice 1b (generative-morphology-p3p). The rules serve principles 1, 2, 3, 4 and 7; R18, R22 and R24 serve principle 10.
 
+Figures. The linked figures were drawn before this spec. Where the text inside one disagrees with a rule here, the rule is right; two do so today: the life figure words the settle time as "the latest moment anything still changes" (R21 is exact), and the form-laws figure says slice 1a is still to test the laws (generative-morphology-6l8).
+
 Notation. `then(f, g)` is the operation named `andThen` in code (R6). `a · b` is sequential, `a + b` is concurrent, `d(a)` is the duration of the life `a`. Times are in growth units unless seconds are named.
 
 ## Rules
@@ -69,7 +71,7 @@ Code: [src/generation/life.ts](../src/generation/life.ts). Drawn: [one element's
 
 `instant` is `pause(0)`. A key is a pair (property, source): two sources may contribute to one property, each under its own key.
 
-**R13. Numbers.** A duration is finite and not negative. A `from` or `to` is finite. `pause`, `change` and `meaning` throw a `RangeError` for any other number, wherever it sits in a term, including a term written as a literal without `pause` and `change`. −0 and 0 are one number and a meaning holds 0 for both. Tests: "pause and change reject a negative, NaN or infinite duration, and accept every other"; "change rejects a NaN or infinite value, and accepts every finite one"; "a change with a NaN value would otherwise pass for another change to the same key"; "meaning rejects a literal term that pause and change would have rejected, wherever it sits in a life"; "-0 and 0 are one number: a life written with either has the same meaning, structurally".
+**R13. Numbers.** A duration is finite and not negative. A `from` or `to` is finite. `pause`, `change` and `meaning` throw a `RangeError` for any other number, wherever it sits in a term, including a term written as a literal without `pause` and `change`. A sum of durations is a duration: `meaning` throws for a sequence whose durations sum to more than a double can hold. −0 and 0 are one number and a meaning holds 0 for both. Tests: "pause and change reject a negative, NaN or infinite duration, and accept every other"; "change rejects a NaN or infinite value, and accepts every finite one"; "a change with a NaN value would otherwise pass for another change to the same key"; "meaning rejects a literal term that pause and change would have rejected, wherever it sits in a life"; "meaning rejects a sequence whose durations sum past the largest number, so every duration is finite"; "-0 and 0 are one number: a life written with either has the same meaning, structurally".
 
 **R14. The meaning of a life** is a duration and a set of contributions. A contribution is `{ key, start, duration, from, to }`, with `start` measured from the start of the life.
 
@@ -111,7 +113,7 @@ Code: [src/generation/growth.ts](../src/generation/growth.ts). Drawn: [growth, a
 - `normalise(g)` takes a fraction to growth units: the fraction held to `[0, 1]`, times the settle time. 0 maps to 0 and 1 to the settle time.
 - `fractionOf(durationSeconds)` takes seconds to a fraction: seconds divided by the duration, held to `[0, 1]`. The duration is finite and positive; any other throws a `RangeError`.
 
-**R26. A plant's duration is beside the context, not in it.** A plant input is `{ seed, durationSeconds, rest }`. `growPlant(rule, input)` grows `rule`, a `Rule<R, never>`, from `rootContext(seed, rest)` and returns a plant: the growth with the input it was grown from. The duration is not a field of any context, so no rule can read it; `growPlant` and `frame` are the only functions that take it. `frame(plant, seconds)` is `sample(g, normalise(g)(fractionOf(durationSeconds)(seconds)))`. (T6.)
+**R26. A plant's duration is beside the context, not in it.** A plant input is `{ seed, durationSeconds, rest }`. `growPlant(rule, input)` grows `rule`, a `Rule<R, never>`, from `rootContext(seed, rest)` and returns a plant: the growth with the input it was grown from. The duration is not a field of any context, so no rule can read it. `growPlant` stores it without reading it, and it reaches a time only through `fractionOf`, which `frame` calls; a duration that is not finite and positive is therefore rejected when a frame is asked for, not when the plant is grown. `frame(plant, seconds)` is `sample(g, normalise(g)(fractionOf(durationSeconds)(seconds)))`. (T6.)
 
 **R27. Provenance.** A plant carries its input, so the seed of the slot at path `π` is `seedAt(input.seed, π)` (I1) and the `rest` the plant was grown from is `input.rest`. An element carries its kind and values. Which rule grew an element is not recorded (Not specified, below). Serves principle 2. Test, in `src/generation/growth.laws.test.ts`: "a plant carries the input it was grown from, so the seed of each of its slots can be found again".
 

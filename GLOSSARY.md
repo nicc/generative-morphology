@@ -8,7 +8,7 @@ Terms as we use them in this project — not necessarily their full biological o
 **term** — definition, in our specific usage. (Distinguish from a related term if the two could be confused.)
 ```
 
-A term new in an RFC that the user has not yet reviewed is marked *(proposed, RFC NNN)* and may change or be dropped; none is at present. *(RFC NNN)* names the RFC that explains an approved term.
+A term new in an RFC or spec that the user has not yet reviewed is marked *(proposed, RFC NNN)* and may change or be dropped. Fifteen are at present, all from slice 1a (SPEC 001): bud time, change, clash, contribution, drawing, finished shoot, growth, growth units, image, instant, key, pause, plant, plant input, start time. *(RFC NNN)* names the RFC that explains an approved term.
 
 Botanical words keep their botanical sense.
 
@@ -77,11 +77,11 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 **bud** — a slot that is still open: it holds no element yet and carries the context for whatever grows there. `then` replaces each bud with exactly one shoot. Apical or axillary by which slot it is. (Distinguish from **closed**.) *(RFC 002; plant: phytomer a; model: tree a, b)*
 
-**bud time** — when a bud opens, in growth units: the sum of the primary durations of the elements above it. The latest bud time of a shoot is the maximum over its open buds, and −∞ for a shoot with none. A measurement of a shoot, not part of a drawing. *(RFC 002, SPEC 001)*
+**bud time** — when a bud opens, in growth units: the sum of the primary durations of the elements above it. The latest bud time of a shoot is the maximum over its open buds, and −∞ for a shoot with none. A measurement of a shoot, not part of a drawing. *(proposed, RFC 002, SPEC 001)*
 
-**change** — one of the two atoms a life is written from: one key goes from one value to another, linearly, over a duration. In the life's meaning it is one contribution. (Distinguish from **pause**, the other atom.) *(RFC 002, SPEC 001; model: life a, one bar)*
+**change** — one of the two atoms a life is written from: one key goes from one value to another, linearly, over a duration. In the life's meaning it is one contribution. (Distinguish from **pause**, the other atom.) *(proposed, RFC 002, SPEC 001; model: life a, one bar)*
 
-**clash** — a key with more than one contribution in the meaning of one life: the same (property, source) changed twice, at different times or with different values. A clashing life has a meaning and can be composed and compared, but it cannot be sampled, so a growth rejects an element whose life clashes. How the contributions should combine is undecided (RFC 002, open question 1). *(RFC 002, SPEC 001; algebra: life laws, the right-hand side of the equation that does not hold)*
+**clash** — a key with more than one contribution in the meaning of one life: the same (property, source) changed twice, at different times or with different values. A clashing life has a meaning and can be composed and compared, but it cannot be sampled, so a growth rejects an element whose life clashes. How the contributions should combine is undecided (RFC 002, open question 1). *(proposed, RFC 002, SPEC 001; algebra: life laws, the right-hand side of the equation that does not hold)*
 
 **closed** — a slot that will grow nothing: a bud that never opens, or an axis that has ended. Closed is not drawn; a dormant bud that should be seen is an element with no open slots. It keeps its slot, so the slots beside it keep their paths. (Distinguish from **bud**, which can still grow.) *(RFC 002; plant: shoot a; model: tree a, b)*
 
@@ -95,35 +95,39 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 **contraction / expansion** — Goethe's alternation along the axis. Expansion: longer internodes, broader organs. Contraction: shorter internodes, narrower organs, organs drawn towards one node. Each is a property of a stage, and each word is used as a noun on its own ("the calyx is a contraction"), never as "expansion phase" or "contraction stage". *(RFC 003; plant: stages a; model: rules a)*
 
-**contribution** — one timed change to one key, as the meaning of a life holds it: the key, when it starts (counted from the start of the life), how long it takes, and its first and last values. The key has the first value until the contribution starts and the last value once it has ended. The meaning of a life is its duration and the set of its contributions. *(RFC 002, SPEC 001; model: life a, one bar)*
+**contribution** — one timed change to one key, as the meaning of a life holds it: the key, when it starts (counted from the start of the life), how long it takes, and its first and last values. The key has the first value until the contribution starts and the last value once it has ended. The meaning of a life is its duration and the set of its contributions. *(proposed, RFC 002, SPEC 001; model: life a, one bar)*
 
-**drawing** — what is drawn at one instant: the elements that have started, each with its path, its kind, its values and the value of each key of its life at that instant. What `sample` returns. It holds no clock and no earlier frame. *(RFC 002, SPEC 001; model: life b, the sample line)*
+**drawing** — what is drawn at one instant: the elements that have started, each with its path, its kind, its values and the value of each key of its life at that instant. What `sample` returns. It holds no clock and no earlier frame. *(proposed, RFC 002, SPEC 001; model: life b, the sample line)*
 
 **duration** — how long one plant takes to grow, in wall-clock seconds. An input to the plant (a per-plant trait, pinned by the jig to begin with), kept beside the root context and not in it, and read only by the warp. (Distinguish from the duration of a life or of a phase, such as an element's primary duration, which is in growth units.) *(RFC 002; model: life b)*
 
 **element** — one drawn part with its own life: an internode, a leaf, a petal. It has ordered slots. *(RFC 002; plant: phytomer a; model: tree a, b)*
 
+**finished shoot** — a shoot with no open buds. A rule is finished by continuing it with closed. Only a finished shoot has a growth. *(proposed, SPEC 001; not drawn)*
+
 **fork** — structure-level branching: an element having several slots, each growing its own shoot at the same time. Two leaves in two slots are two leaves. Not an operation on rules: a bud grows exactly one shoot. (Distinguish from **concurrent**.) *(RFC 002; model: tree a; algebra: operations)*
 
 **fusion group** — a set of slot paths naming the organs of one node that are drawn fused. An annotation; the organs remain separate elements. *(RFC 003; plant: stages b)*
 
-**growth** — as a thing: a shoot with no open buds, together with the start time of each of its elements. It is determined by the shoot, and it is what is sampled. Also used in its plain sense, a plant growing over time. *(RFC 002, SPEC 001; model: life b)*
+**growth** — as a thing: a shoot with no open buds, together with the start time of each of its elements. It is determined by the shoot, and it is what is sampled. Also used in its plain sense, a plant growing over time. *(proposed, RFC 002, SPEC 001; model: life b)*
 
-**growth units** — the unit of time inside the model. Durations of lives, start times and the settle time are in growth units. Seconds and the scrubber's 0 to 1 reach a growth only through a warp. *(RFC 002; model: life a, b)*
+**growth units** — the unit of time inside the model. Durations of lives, start times and the settle time are in growth units. Seconds and the scrubber's 0 to 1 reach a growth only through a warp. *(proposed, RFC 002; model: life a, b)*
 
-**instant** — the life that takes no time and changes nothing: duration 0, no contributions. The identity of sequential and of concurrent. *(RFC 002; algebra: life laws)*
+**image** — a growth sampled at its settle time: the last frame, and what is exported. *(proposed, RFC 002, SPEC 001; model: life b, at the settle time)*
+
+**instant** — the life that takes no time and changes nothing: duration 0, no contributions. The identity of sequential and of concurrent. *(proposed, RFC 002; algebra: life laws)*
 
 **internode** — the length of stem between two nodes. Here an element, whose slots all sit at its upper end, its node. *(RFC 002; plant: phytomer a; model: tree b)*
 
 **jig** — the dev-time control panel and what it drives: Tweakpane sliders for every form-affecting parameter, per-parameter locks, and the new-seed button (`src/ui/controls.ts`). Where exploration happens (principle 5).
 
-**key** — what a contribution is a change to: a property together with a source, e.g. curvature from one cause. Two sources may contribute to one property, each under its own key. *(RFC 002, SPEC 001; model: life a draws one lane per property and no sources)*
+**key** — what a contribution is a change to: a property together with a source, e.g. curvature from one cause. Two sources may contribute to one property, each under its own key. *(proposed, RFC 002, SPEC 001; model: life a draws one lane per property and no sources)*
 
 **lateral organ** — what a node bears at its side: a leaf, or a leaf transformed (bract, sepal, petal, stamen, carpel; RFC 003). It occupies a lateral slot. *(RFC 002; plant: phytomer a)*
 
 **law** — an equation between meanings that holds for every value, e.g. `then` is associative. Derived from the meaning and checked by a property test; never assumed. *(RFC 001; algebra: form laws, life laws)*
 
-**life** — everything one element does over time: its properties as functions of the time since it started, built from phases, with a primary duration after which growth continues from its slots. *(RFC 002; model: life a)*
+**life** — everything one element does over time. It is written from pauses and changes joined by sequential and concurrent, and its meaning is a duration and a set of contributions. An element holds its life in two parts, primary and secondary (see **phase**); growth continues from the element's slots when the primary part ends. *(RFC 002, SPEC 001; model: life a)*
 
 **lock** — a per-parameter toggle in the jig. A locked parameter keeps its value when a new seed is drawn; unlocked parameters are re-derived from the new seed. RFC 004 generalises this to pinning any trait.
 
@@ -141,7 +145,7 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 **path** — a slot's position: the sequence of slot indices from the root. A slot's id, and with the root seed its seed, are functions of its path. *(RFC 002; plant: shoot a; model: tree a, b)*
 
-**pause** — one of the two atoms a life is written from: nothing changes for a duration. It adds time and no contribution. (Distinguish from **change**, the other atom.) *(RFC 002, SPEC 001)*
+**pause** — one of the two atoms a life is written from: nothing changes for a duration. It adds time and no contribution. (Distinguish from **change**, the other atom.) *(proposed, RFC 002, SPEC 001)*
 
 **phase** — time, within one element: one stretch of an element's life during which a set of property changes run together, e.g. an internode elongating while it greens. **Primary** phases must finish before growth continues from the element's slots; **secondary** phases (thickening, ageing, bending) run on alongside what grows next. *(RFC 002; model: life a)*
 
@@ -149,9 +153,11 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 **pin** — fixing a trait to a value, so it isn't drawn from its weight table. A jig lock pins from the panel; input data (e.g. a species) pins from outside. *(RFC 004)*
 
-**plant input** — what one plant is grown from: its seed, the `rest` of its root context, and its duration in seconds. The seed and `rest` make the root context; the duration stays beside it, so no rule can read it. (`PlantInput` in code.) *(RFC 002, SPEC 001)*
+**plant** — as a value in the model: a growth together with the plant input it was grown from. Also used in its plain sense. (Distinguish from **growth**, which holds no seed and no duration.) *(proposed, SPEC 001; not drawn)*
 
-**provenance** — what a generated element carries about how it was made: the rule that produced it, the parameters, and its seed (principle 2).
+**plant input** — what one plant is grown from: its seed, the `rest` of its root context, and its duration in seconds. The seed and `rest` make the root context; the duration stays beside it, so no rule can read it. (`PlantInput` in code.) *(proposed, RFC 002, SPEC 001)*
+
+**provenance** — what a generated structure carries about how it was made (principle 2). In the growth core a plant carries the plant input it was grown from, so the seed of the slot at a path is found from the plant's seed and that path, and an element carries its kind and values; which rule grew an element is not recorded yet (SPEC 001). In today's drawn code each structure node carries its rule name, its parameters and its seed.
 
 **RFC** — a design proposal in `rfcs/`: exploration and rationale, never canonical. Becomes a spec or a principle when accepted. (Distinguish from **spec**.)
 
@@ -175,7 +181,7 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 **stage** — place, along one axis: one step of Goethe's fixed sequence: vegetative leaves, calyx, corolla, stamens and pistil, fruit. Each stage is a run of phytomers whose organ is the archetype transformed for that stage. *(RFC 003; plant: stages a; model: rules a, b)*
 
-**start time** — when an element begins its life, in growth units: 0 for the root element, and for any other its parent's start time plus its parent's primary duration. *(RFC 002, SPEC 001; model: life b)*
+**start time** — when an element begins its life, in growth units: 0 for the root element, and for any other its parent's start time plus its parent's primary duration. *(proposed, RFC 002, SPEC 001; model: life b)*
 
 **structure node** — today's code only, until slice 1b replaces it: one entry of the tree the `stub-branch` placeholder rule produces (`StructureNode`): geometry, provenance, children, and a stable id of the form `rule:path`. What render consumes and what the inspector and feedback attach to.
 

@@ -541,6 +541,19 @@ describe('atoms', () => {
     })
   })
 
+  it('meaning rejects a sequence whose durations sum past the largest number, so every duration is finite', () => {
+    // Each pause below is an allowed duration; their sum is not a number
+    // a double can hold. Without the check the life would last Infinity
+    // and anything after it would start at Infinity.
+    const huge = Number.MAX_VALUE
+    law.holds(arbLife, arbLife, (a, b) => {
+      const overflowing = sequential(pause(huge), sequential(a, pause(huge)))
+      expect(() => meaning(overflowing)).toThrow(RangeError)
+      expect(() => meaning(concurrent(b, overflowing))).toThrow(RangeError)
+      expect(Number.isFinite(meaning(sequential(a, b)).duration)).toBe(true)
+    })
+  })
+
   it('-0 and 0 are one number: a life written with either has the same meaning, structurally', () => {
     // -0 === 0, so eqLife never told them apart, but the two are different
     // to toEqual and to anything else that compares meanings as data.

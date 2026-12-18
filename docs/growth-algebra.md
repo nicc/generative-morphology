@@ -1,6 +1,6 @@
 # The growth algebra, drawn
 
-A reading aid for [RFC 002](../rfcs/rfc_002_growth_algebra.md), §Meaning and laws. It adds nothing to the RFC and is not canonical: where the two disagree, the RFC is right and this file is stale. When the laws become spec text (with slice 1a), these figures are redrawn there and this file goes.
+A reading aid for [SPEC 001](../specs/SPEC_001_growth_algebra.md) and for [RFC 002](../rfcs/rfc_002_growth_algebra.md), §Meaning and laws. The spec is canonical: it states each law exactly, with its conditions and the property test that checks it. The RFC has the reasoning. This file adds nothing to either; where it disagrees with the spec, the spec is right and this file is stale. The spec links the figures here and does not redraw them. Whether this file is folded into the spec is undecided.
 
 It assumes no mathematics beyond arithmetic. The maths words are collected in [one table](#the-maths-words) at the end; every other section tries to do without them.
 
@@ -17,7 +17,9 @@ This project has two algebras:
 | **Form** | rules, each growing a shoot | `then`, `grow` (with `bud` and `closed` as the two simplest rules) |
 | **Lives** | timed changes to one element | sequential `·`, concurrent `+` (with `instant` as the simplest life) |
 
-The reason to care is that each equation is a promise about how the work behaves, and each becomes a test. "The scrubber shows the same frame for the same time" and "moving a control leaves the rest of the plant where it was" are statements of this kind. Equally useful are the equations that look right and are false: they mark what the model has decided not to do, and each has a test too, so that it isn't "fixed" by accident.
+`then` is named `andThen` in the code, because a module that exports something called `then` is mistaken for a promise. It is the same operation.
+
+The reason to care is that each equation is a promise about how the work behaves, and each has a test, named beside the law in the spec. "The scrubber shows the same frame for the same time" and "moving a control leaves the rest of the plant where it was" are statements of this kind. Equally useful are the equations that look right and are false: they mark what the model has decided not to do, and each has a test too, so that it isn't "fixed" by accident.
 
 The nouns used below (shoot, element, slot, bud, rule, life, phase) are drawn in the [glossary](../GLOSSARY.md#diagrams), model set.
 
@@ -49,11 +51,11 @@ What each one is for:
 | no right zero | Ending growth doesn't erase what grew. | An axis can end (in a flower) and stay drawn. Decided as J1. |
 | slots ordered | Swapping two children changes the plant. | Each slot keeps its own id and seed, so toggling one bud doesn't reshuffle its neighbours. Decided as J3. |
 
-The identity laws (I1 to I3: a slot's id and seed depend only on its path, and a change under one slot leaves every other slot alone) are not equations between shoots, so they have no row here. What they are about is visible in the glossary's model set, tree diagram: every slot has a path, and nothing done under path `1` can change the path of anything under `2`.
+The identity laws (I1 to I3: a slot's id is its path, its seed depends only on the root seed and its path, and a change in what grows at one bud leaves every slot outside it alone) are not equations between shoots, so they have no row here. What they are about is visible in the glossary's model set, tree diagram: every slot has a path, and nothing done under path `1` can change the path of anything under `2`. They hold for rules built from the four operations. A rule written by hand that makes up its own path or seed breaks them, and the types do not stop it.
 
 ## Lives: two ways to combine changes
 
-A life is what one element does over time. Its building block is one timed change to one property (length goes from 0 to full over 3 units). There are two ways to combine lives, drawn here as bars on a time axis, one lane per property.
+A life is what one element does over time. It has two building blocks: a change, which takes one property from one value to another at a steady rate (length goes from 0 to full over 3 units), and a pause, which takes time and changes nothing. There are two ways to combine lives, drawn here as bars on a time axis, one lane per property.
 
 ![Sequential puts one life after another and adds durations; concurrent starts both together and takes the longer duration; instant is the empty life. Sequential distributes over concurrent from the left. It does not from the right when the two concurrent lives differ in duration](diagrams/algebra/life-laws.svg)
 
@@ -63,27 +65,29 @@ A life is what one element does over time. Its building block is one timed chang
 | E2 | Concurrent changes can be listed in any order and any grouping, and saying one twice is saying it once. | "Elongate while greening" and "green while elongating" are one life. |
 | E3 | A sequence lasts the sum of its parts; concurrent lives last as long as the longest. | The duration of any life can be read off its parts without running it. This is what start times are computed from. |
 | E4 | "a, then b and c together" is the same as "a then b, together with a then c". | The two ways of writing a shared lead-in agree. |
-| no right distributivity | "a and b together, then c" is not "a then c, together with b then c". | When a and b differ in length, the left side has one c that waits for both; the right would have two, starting at different times. The two expressions mean different things and are not interchangeable. |
+| no right distributivity | "a and b together, then c" is not "a then c, together with b then c". | When a and b differ in length and c changes something, the left side has one c that waits for both; the right has two, starting at different times. Two different changes to one property is a clash, and a life with a clash cannot be drawn. So the two expressions differ only where the right one is not drawable; where it has no clash they are equal. |
 | no zero | No life cancels whatever it is joined to. | Nothing is un-grown. A shoot that dies is a bud that is closed (J4). |
+
+The laws E1 to E4 hold for every life, including one with a clash. A clash can be found by reading a life, without running it. What two changes to one property should add up to is not decided (RFC 002, open question 1).
 
 ## From lives to growth
 
 The two algebras meet in one rule: an element starts when its parent's primary phase ends. That is drawn in the glossary's model set, life diagram, panel b, which is also the picture for the time laws:
 
-- **T1, T2.** Every start time is the sum of the primary durations on the way to that element. Continuing a plant further never moves the start of anything already there.
-- **T3, T5.** After the settle time nothing changes, and what is drawn then is exactly the finished tree. The image is that frame.
-- **T4.** A sample depends only on the seed, the context and the time asked for. Scrubbing backwards and forwards gives the same frame for the same time.
-- **T6.** The plant's duration in seconds stretches the time axis and changes nothing else.
+- **T1, T2.** Every start time is the sum of the primary durations of the elements above that element. Continuing a plant further never moves the start of anything already there. That is true in growth units. On the scrubber's 0 to 1 it is false: growing more moves the settle time, so every fraction of it means a later moment.
+- **T3, T5.** The settle time is when the last element has started and the last change has ended. From then on nothing changes, and what is drawn is exactly the finished tree with every property at its last value. The image is that frame. A pause at the end of a life does not delay the settle time. A change that ends on the value it began with does, although nothing is seen to move while it runs.
+- **T4.** A sample depends only on the rule, the context the plant was grown from (its seed included) and the time asked for. Scrubbing backwards and forwards gives the same frame for the same time.
+- **T6.** The plant's duration in seconds stretches the time axis and changes nothing else. It is kept beside the root context and not in it, so no rule can read it.
 
 ## Where counting comes in
 
 VISION.md starts from the idea of a semiring (see the table below). Neither algebra above is one. A semiring does appear when the tree is *measured*: when a question's answer adds across siblings and multiplies along `then`.
 
-**Counting open buds.** In the operations figure the phytomer leaves 2 open buds. `then(phytomer, phytomer)` leaves 2 × 2 = 4: count the open circles in the result. `grow` adds its children's counts; `then` multiplies (for rules whose count doesn't depend on the context). That is ordinary `+` and `×`.
+**Counting open buds.** In the operations figure the phytomer leaves 2 open buds. `then(phytomer, phytomer)` leaves 2 × 2 = 4: count the open circles in the result. `grow` adds its children's counts. `then` multiplies when the second rule leaves the same number of buds wherever it is grown; in general the count is the sum, over the first rule's buds, of what the second rule leaves at each. That is ordinary `+` and `×`.
 
-**Timing.** The time a bud opens is the *sum* of primary durations along its path. The settle time is the *maximum* over all paths. Here "max" plays the part of `+` and "+" plays the part of `×`. The path that attains the maximum is what holds the plant's growth up: its critical path.
+**Timing.** The time a bud opens is the *sum* of primary durations along its path. The latest bud time of a shoot is the *maximum* over its open buds. Here "max" plays the part of `+` and "+" plays the part of `×`: along `then` the latest times add, again when the second rule's timing is the same wherever it is grown. The path that attains the maximum is what holds the plant's growth up: its critical path. (The settle time is a different number. It also counts changes in secondary phases, which no bud waits for.)
 
-Both are candidates for inspector readouts (generative-morphology-4uz) and are unverified until the slice has tests for them.
+Both are candidates for inspector readouts (generative-morphology-4uz). Both are tested, along with the cases where the condition fails (SPEC 001, C1 to C4).
 
 ## The maths words
 

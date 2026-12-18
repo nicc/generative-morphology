@@ -55,9 +55,9 @@ The identity laws (I1 to I3: a slot's id is its path, its seed depends only on t
 
 ## Lives: two ways to combine changes
 
-A life is what one element does over time. It has two building blocks: a change, which takes one property from one value to another at a steady rate (length goes from 0 to full over 3 units), and a pause, which takes time and changes nothing. There are two ways to combine lives, drawn here as bars on a time axis, one lane per property.
+A life is what one element does over time. It has two building blocks: a change, which takes one property from one value to another at a steady rate (length goes from 0 to full over 3 units), and a pause, which takes time and changes nothing. There are two ways to combine lives, drawn here as bars on a time axis, one lane per key (a property and the source of the change).
 
-![Sequential puts one life after another and adds durations; concurrent starts both together and takes the longer duration; instant is the empty life. Sequential distributes over concurrent from the left. It does not from the right when the two concurrent lives differ in duration](diagrams/algebra/life-laws.svg)
+![Sequential puts one life after another and adds durations; concurrent starts both together and takes the longer duration; instant is the empty life. Sequential distributes over concurrent from the left. It does not from the right when the two concurrent lives differ in duration and the life after them has a contribution: the right-hand side then has a clash](diagrams/algebra/life-laws.svg)
 
 | Law | In plain words | What it gives the work |
 |---|---|---|

@@ -211,5 +211,5 @@
 <text class="s" x="480" y="842" xml:space="preserve">from the path. Swapping two children gives each the</text>
 <text class="s" x="480" y="858" xml:space="preserve">other’s seed, so each is drawn differently.</text>
 <text class="s" x="30" y="900" xml:space="preserve">Every tree on this page was computed by the definition of then (substitution at the buds); the equal pairs were checked equal when the figure was made.</text>
-<text class="s" x="30" y="918" xml:space="preserve">That is one example per law, not a proof. Slice 1a is to test each law over generated rules and contexts.</text>
+<text class="s" x="30" y="918" xml:space="preserve">That is one example per law, not a proof. Each law is also a property test over generated rules and contexts (SPEC 001).</text>
 </svg>

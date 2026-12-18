@@ -15,7 +15,7 @@ Source: RFC 002
 
 Scope. This is the core in [src/generation/tree.ts](../src/generation/tree.ts), [src/generation/life.ts](../src/generation/life.ts) and [src/generation/growth.ts](../src/generation/growth.ts). It says nothing about which rules build a plant (RFC 003), where their values come from (RFC 004), or how a drawing is rendered. Nothing renders from this core yet; that is slice 1b (generative-morphology-p3p). The rules serve principles 1, 2, 3, 4 and 7; R18, R22 and R24 serve principle 10.
 
-Figures. The linked figures were drawn before this spec. Where the text inside one disagrees with a rule here, the rule is right; two do so today: the life figure words the settle time as "the latest moment anything still changes" (R21 is exact), and the form-laws figure says slice 1a is still to test the laws (generative-morphology-6l8).
+Figures. The linked figures were drawn before this spec and their text was brought into line with it afterwards (generative-morphology-6l8). Where the text inside one disagrees with a rule here, the rule is right.
 
 Notation. `then(f, g)` is the operation named `andThen` in code (R6). `a · b` is sequential, `a + b` is concurrent, `d(a)` is the duration of the life `a`. Times are in growth units unless seconds are named.
 

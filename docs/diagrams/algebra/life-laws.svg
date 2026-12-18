@@ -27,7 +27,7 @@
   .bl{fill:#2f5d8a}
 </style>
 <text class="t" x="30" y="36" xml:space="preserve">Lives: two ways to combine changes to one element</text>
-<text class="s e" x="930" y="36" xml:space="preserve">one lane per property; a bar is one timed change</text>
+<text class="s e" x="930" y="36" xml:space="preserve">one lane per key; a bar is one contribution</text>
 <text class="m" x="42" y="84" xml:space="preserve">a · b   sequential</text>
 <text class="m e" style="fill:#1f1f1f" x="50" y="108" xml:space="preserve">a</text>
 <path class="lead" d="M60,104 L240,104"/>
@@ -161,7 +161,7 @@
 <text class="s" x="30" y="506" xml:space="preserve">changes by key, so the two are one change (that is what idempotent buys). Both sides are then the same three bars.</text>
 <path class="lead" d="M30,528 L930,528"/>
 <text class="m" x="30" y="562" xml:space="preserve">Not a law:  (a + b) · c ≠ a·c + b·c</text>
-<text class="s" x="330" y="562" xml:space="preserve">no distributing from the right, when a and b differ in duration</text>
+<text class="s" x="330" y="562" xml:space="preserve">no distributing from the right, when a and b differ in duration and c has a contribution</text>
 <text class="m" x="42" y="600" xml:space="preserve">(a + b) · c</text>
 <text class="m e" style="fill:#1f1f1f" x="50" y="624" xml:space="preserve">a</text>
 <path class="lead" d="M60,620 L240,620"/>
@@ -197,6 +197,9 @@
 <rect class="box" style="fill:#2f5d8a;stroke:#fbfaf6;fill-opacity:0.85" x="390" y="637" width="45" height="14" rx="2"/>
 <text class="s" x="550" y="648" xml:space="preserve">from a·c: starts at 1</text>
 <text class="m e" style="fill:#a0522d" x="350" y="672" xml:space="preserve">b</text>
+<path style="fill:none;stroke:#a0522d;stroke-width:1.2" d="M688,644 L696,644 L696,692 L688,692"/>
+<text class="s sn" x="704" y="665" xml:space="preserve">a clash:</text>
+<text class="s sn" x="704" y="681" xml:space="preserve">two contributions to one key</text>
 <path class="lead" d="M360,668 L540,668"/>
 <rect class="box" style="fill:#a0522d;stroke:#fbfaf6;fill-opacity:0.85" x="360" y="661" width="60" height="14" rx="2"/>
 <text class="m e" style="fill:#2f5d8a" x="350" y="696" xml:space="preserve">c</text>
@@ -218,7 +221,7 @@
 <text class="n" x="510" y="728" xml:space="preserve">5</text>
 <path class="edge" d="M540,712 L540,716"/>
 <text class="n" x="540" y="728" xml:space="preserve">6</text>
-<text class="s" x="30" y="752" xml:space="preserve">With a lasting 1 and b lasting 2: on the left c waits for both and starts at 2. On the right there are two c’s, starting at 1 and at 2,</text>
-<text class="s" x="30" y="768" xml:space="preserve">which are different changes to one property. (What two different changes to one property should mean is RFC 002’s open question 1.)</text>
-<text class="s" x="30" y="784" xml:space="preserve">There is also no zero: no life that wipes out whatever it is joined to (J4: nothing is “cancelled”).</text>
+<text class="s" x="30" y="752" xml:space="preserve">With a lasting 1 and b lasting 2: on the left c waits for both and starts at 2. On the right there are two c’s, starting at 1 and at 2:</text>
+<text class="s" x="30" y="768" xml:space="preserve">two contributions to one key, which is a clash, and a life with a clash cannot be sampled (RFC 002’s open question 1). If c had no</text>
+<text class="s" x="30" y="784" xml:space="preserve">contribution the two sides would be equal. There is also no zero: no life that wipes out whatever it is joined to (J4).</text>
 </svg>

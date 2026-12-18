@@ -56,8 +56,8 @@
 <text class="s" x="30" y="384" xml:space="preserve">again one of these three.</text>
 <text class="s" x="30" y="400" xml:space="preserve"></text>
 <text class="s" x="30" y="416" xml:space="preserve">A path is the slot indices from the root,</text>
-<text class="s" x="30" y="432" xml:space="preserve">written 2.2.1. A slot’s id and its seed are</text>
-<text class="s" x="30" y="448" xml:space="preserve">functions of its path.</text>
+<text class="s" x="30" y="432" xml:space="preserve">written 2.2.1. It is the slot’s id. With the</text>
+<text class="s" x="30" y="448" xml:space="preserve">root seed it also fixes the slot’s seed.</text>
 <text class="s" x="30" y="464" xml:space="preserve"></text>
 <text class="s" x="30" y="480" xml:space="preserve">A context is handed down from an element</text>
 <text class="s" x="30" y="496" xml:space="preserve">to each of its slots, changed for that slot.</text>

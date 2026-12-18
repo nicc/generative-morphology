@@ -53,9 +53,9 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 ![An axis as a chain of stage rules; one stage as a run of phytomers with axillary buds closed or branching; the phytomer rule as an internode with three slots; the organ rule from archetype to a blade or a compound leaf](docs/diagrams/model/rules.svg)
 
-**Life.** One element's life as phases (a); growth, each element starting when its parent's primary phase ends, with the settle time, a sample and the warps (b).
+**Life.** One element's life as phases, one lane per key, with a pause (a); growth, each element starting when its parent's primary phase ends, with the settle time, a sample and the warps (b).
 
-![One element's life as primary and secondary phases on a time axis; five elements' lives on the plant's time axis with a sample, the settle time and two warps](docs/diagrams/model/life.svg)
+![One element's life as primary and secondary phases on a time axis, one lane per key, with a pause and two sources of curvature; five elements' lives on the plant's time axis with a sample, the settle time and two warps](docs/diagrams/model/life.svg)
 
 ## Terms
 
@@ -77,7 +77,7 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 **bud** — a slot that is still open: it holds no element yet and carries the context for whatever grows there. `then` replaces each bud with exactly one shoot. Apical or axillary by which slot it is. (Distinguish from **closed**.) *(RFC 002; plant: phytomer a; model: tree a, b)*
 
-**bud time** — when a bud opens, in growth units: the sum of the primary durations of the elements above it. The latest bud time of a shoot is the maximum over its open buds, and −∞ for a shoot with none. A measurement of a shoot, not part of a drawing. *(proposed, RFC 002, SPEC 001)*
+**bud time** — when a bud opens, in growth units: the sum of the primary durations of the elements above it. The latest bud time of a shoot is the maximum over its open buds, and −∞ for a shoot with none. A measurement of a shoot, not part of a drawing. *(proposed, RFC 002, SPEC 001; not drawn: a measurement, not a structure)*
 
 **change** — one of the two atoms a life is written from: one key goes from one value to another, linearly, over a duration. In the life's meaning it is one contribution. (Distinguish from **pause**, the other atom.) *(proposed, RFC 002, SPEC 001; model: life a, one bar)*
 
@@ -121,7 +121,7 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 **jig** — the dev-time control panel and what it drives: Tweakpane sliders for every form-affecting parameter, per-parameter locks, and the new-seed button (`src/ui/controls.ts`). Where exploration happens (principle 5).
 
-**key** — what a contribution is a change to: a property together with a source, e.g. curvature from one cause. Two sources may contribute to one property, each under its own key. *(proposed, RFC 002, SPEC 001; model: life a draws one lane per property and no sources)*
+**key** — what a contribution is a change to: a property together with a source, e.g. curvature from one cause. Two sources may contribute to one property, each under its own key. *(proposed, RFC 002, SPEC 001; model: life a, one lane)*
 
 **lateral organ** — what a node bears at its side: a leaf, or a leaf transformed (bract, sepal, petal, stamen, carpel; RFC 003). It occupies a lateral slot. *(RFC 002; plant: phytomer a)*
 
@@ -137,7 +137,7 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 **mutation** — a rare change to the traits a context carries (a function from traits to traits), applied at a slot and so scoped to the subtree grown from it; whether one occurs is drawn from its own weight table per seed or per slot. The first ones are named bud sports ('Pendula', 'Contorta', 'Fastigiata'). Not a synonym for phase or rule application. *(RFC 004)*
 
-**near-semiring** — two monoids on one set with only one distributive law. What the structure level would be if a bud could grow several shoots; not used (RFC 002, J2). *(RFC 002)*
+**near-semiring** — two monoids on one set with only one distributive law, where the identity of the first is a zero of the second on one side. What the structure level would be if a bud could grow several shoots; not used (RFC 002, J2). The element level is not one either: sequential and concurrent share one identity, and lives have no zero (SPEC 001, XE2). *(RFC 002)*
 
 **node** — the botanical node: the upper end of an internode, where its lateral organs, axillary buds and apical slot attach. Several slots share one node (two leaves and their buds, for opposite arrangement). Not a separate thing in the tree, and not used for a tree-data-structure node, which is a slot or an element. (The one exception is `StructureNode` in today's code, which stays until slice 1b replaces it.) *(RFC 002; plant: phytomer a–c)*
 
@@ -145,7 +145,7 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 **path** — a slot's position: the sequence of slot indices from the root. A slot's id, and with the root seed its seed, are functions of its path. *(RFC 002; plant: shoot a; model: tree a, b)*
 
-**pause** — one of the two atoms a life is written from: nothing changes for a duration. It adds time and no contribution. (Distinguish from **change**, the other atom.) *(proposed, RFC 002, SPEC 001)*
+**pause** — one of the two atoms a life is written from: nothing changes for a duration. It adds time and no contribution. (Distinguish from **change**, the other atom.) *(proposed, RFC 002, SPEC 001; model: life a, the empty box)*
 
 **phase** — time, within one element: one stretch of an element's life during which a set of property changes run together, e.g. an internode elongating while it greens. **Primary** phases must finish before growth continues from the element's slots; **secondary** phases (thickening, ageing, bending) run on alongside what grows next. *(RFC 002; model: life a)*
 
@@ -155,13 +155,13 @@ Three kinds of "is made of", one diagram each. They are different relations and 
 
 **plant** — as a value in the model: a growth together with the plant input it was grown from. Also used in its plain sense. (Distinguish from **growth**, which holds no seed and no duration.) *(proposed, SPEC 001; not drawn)*
 
-**plant input** — what one plant is grown from: its seed, the `rest` of its root context, and its duration in seconds. The seed and `rest` make the root context; the duration stays beside it, so no rule can read it. (`PlantInput` in code.) *(proposed, RFC 002, SPEC 001)*
+**plant input** — what one plant is grown from: its seed, the `rest` of its root context, and its duration in seconds. The seed and `rest` make the root context; the duration stays beside it, so no rule can read it. (`PlantInput` in code.) *(proposed, RFC 002, SPEC 001; not drawn: a record of inputs, not a structure)*
 
 **provenance** — what a generated structure carries about how it was made (principle 2). In the growth core a plant carries the plant input it was grown from, so the seed of the slot at a path is found from the plant's seed and that path, and an element carries its kind and values; which rule grew an element is not recorded yet (SPEC 001). In today's drawn code each structure node carries its rule name, its parameters and its seed.
 
 **RFC** — a design proposal in `rfcs/`: exploration and rationale, never canonical. Becomes a spec or a principle when accepted. (Distinguish from **spec**.)
 
-**rule** — a function from a context to a shoot whose open buds carry the contexts for what grows next. Rules are composed with `then` and `grow`. *(RFC 002; model: rules a–d; today's code uses the word for the name recorded in provenance)*
+**rule** — a function from a context to a shoot whose open buds carry the contexts for what grows next. Rules are composed with `then` and `grow`. *(RFC 002; model: rules a–d; the drawn placeholder in `structure.ts` also uses the word for the name recorded in provenance)*
 
 **sample** — to evaluate a growth at one time `t`, giving the drawing for that instant. Pure: the same rule, root context and `t` give the same drawing. *(RFC 002; model: life b)*
 

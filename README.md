@@ -14,7 +14,7 @@ _The stages along one axis, each an expansion or a contraction of the one leaf a
 
 **2. Create something beautiful**
 
-Correctness alone, however, says nothing about the lived experience of using software. It makes no guarantees about meaning or beauty. Much of Goethe's account did not survive as botany. What we can observe is not the result of a progressive refinement of sap after all, and expansion and contraction did not hold as law. Yet his central claim, that the organs of a flower are transformed leaves, is supported by modern genetics, and the work remains relevant over two centuries later. Another project goal is to emphasise meaning, and seek it in dialogue with correctness.
+Correctness alone, however, says nothing about the lived experience of using software. It makes no guarantees that the resultant subjective experience is as intended. Much of Goethe's account was incorrect, after all. Flowering is not the result of progressively refined sap, and expansion and contraction did not hold as law. Yet his work and practice remain relevant over two centuries later. Another project goal is to emphasise meaning (in this case the joy of closely observing plants), and find it in dialogue with correctness.
 
 Goethe's botanical work applied a practice of participatory observation that he went on developing for the rest of his life. He later named it 'gentle empiricism' (_zarte Empirie_), which both deeply appreciates and subtly de-emphasises evidence-based reasoning. It's a disciplined practice of entwining oneself in the object of study, making room for intuition without sacrificing rigour. I'm exploring this as an analogy to the act of design in highly technical environments. I also just think it's fun and cool.
 
@@ -63,7 +63,7 @@ npm test         # vitest
 npm run lint     # eslint, then check:specs
 ```
 
-You'll see a very basic jig and a crude tree structure. At this point we're still establishing some fundamental correctness upon which meaning will be built.
+It won't look like much yet. You'll see a very basic jig and a crude tree structure. At this point we're still establishing some fundamental correctness upon which meaning will be expressed.
 
 ## How it works
 

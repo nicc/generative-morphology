@@ -27,7 +27,7 @@ Open a web page and see a randomly generated, theoretical plant grow. It animate
 Open a web page and select a species. The key traits of that species get locked in, and a theoretical model of that set of morphologies is rendered. This is likely an interim step towards:
 
 **Step 3:**
-Hook it into the [Hackney Tree Map](https://github.com/nicc/hackney-tree-filter) to generate a plant derived from a distribution of the morphologies observable in your immediate vicinity.
+Hook it into the [Hackney Tree Map](https://mcnoose.com/hackney-tree-map/) to generate a plant derived from a distribution of the morphologies observable in your immediate vicinity.
 
 ## Status
 
